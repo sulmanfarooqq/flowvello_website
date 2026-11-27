@@ -48,6 +48,7 @@ $(document).ready(function() {
       if (windowSize > 974) {
          $('#navigration .dropdown > .nav-link').removeClass('enabled').addClass('disabled');
          $('#navigration .dropdown-2 > .dropdown-item').removeClass('enabled').addClass('disabled');
+         $('.dropdown-submenu > .dropdown-menu').removeAttr('style');
       } else {
          $('#navigration .dropdown > .nav-link').removeClass('disabled').addClass('enabled');
          $('#navigration .dropdown-2 > .dropdown-item').removeClass('disabled').addClass('enabled');
@@ -56,8 +57,24 @@ $(document).ready(function() {
    checkWidth();
    $(window).resize(checkWidth);
 
+   // Mobile click toggle for nested service submenus
+   $(document).on('click', '.dropdown-submenu > .nested-item', function(e) {
+      if ($(window).width() <= 991) {
+         e.preventDefault();
+         e.stopPropagation();
+         var submenu = $(this).next('.dropdown-menu');
+         submenu.slideToggle(200);
+      }
+   });
+
+   // Set nav background: transparent on homepage hero, solid on all other pages
+   var isHomePage = $('section#homeSection').length > 0;
+   if (!isHomePage) {
+      $("#navigration").css({ background: "#222429" });
+   }
    $(window).scroll(function() {
-      $("#navigration").css({ background: $(this).scrollTop() > 10 ? "#222429" : "none" });
+      var bg = $(this).scrollTop() > 10 ? "#222429" : (isHomePage ? "none" : "#222429");
+      $("#navigration").css({ background: bg });
    });
 
    if ($(".counter").length) {
